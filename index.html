@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-Silent Reset App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔇 Auto-Silent Reset</h1>
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span id="phoneStatus">Phone Ready</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <div id="setupMode">
+                <div class="mode-selector">
+                    <div class="mode-tabs">
+                        <div class="mode-tab active" data-mode="timer">⏰ Timer</div>
+                        <div class="mode-tab" data-mode="calendar">📅 Calendar</div>
+                    </div>
+
+                    <div id="timerMode" class="mode-content active">
+                        <div class="form-group">
+                            <label>Set Silent Duration:</label>
+                            <div class="time-inputs">
+                                <input type="number" class="form-control" id="hours" placeholder="Hours" min="0" max="23" value="1">
+                                <input type="number" class="form-control" id="minutes" placeholder="Minutes" min="0" max="59" value="0">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="reminderEnabled" checked>
+                                <label for="reminderEnabled">Send 5-minute warning</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="calendarMode" class="mode-content">
+                        <div class="form-group">
+                            <label>Select Event:</label>
+                            <select class="form-control" id="calendarEvent">
+                                <option value="">Choose an event...</option>
+                                <option value="meeting">Team Meeting (2:00-3:00 PM)</option>
+                                <option value="class">Physics Class (10:00-11:30 AM)</option>
+                                <option value="presentation">Project Presentation (3:30-4:30 PM)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="override-section">
+                    <h3>🚨 Emergency Overrides</h3>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="familyOverride">
+                        <label for="familyOverride">Allow family calls</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="emergencyOverride" checked>
+                        <label for="emergencyOverride">Allow repeated calls (3+ times)</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="customOverride">
+                        <label for="customOverride">Custom contacts</label>
+                    </div>
+                    <div id="customContacts" style="display: none; margin-top: 10px;">
+                        <div class="contact-input">
+                            <input type="text" class="form-control" placeholder="Contact name" style="flex: 2;">
+                            <input type="tel" class="form-control" placeholder="Phone number" style="flex: 3;">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" id="activateBtn">🔇 Activate Silent Mode</button>
+            </div>
+
+            <div id="activeMode" style="display: none;">
+                <div class="active-session">
+                    <div class="countdown" id="countdown">1:00:00</div>
+                    <div class="session-info">
+                        Silent mode active<br>
+                        <small id="sessionDetails">Timer: 1 hour</small>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" id="extendBtn">⏰ Extend +15 min</button>
+                <button class="btn btn-primary" id="endBtn">🔊 End Silent Mode</button>
+            </div>
+
+            <div class="session-history">
+                <h3>📊 Recent Sessions</h3>
+                <div id="historyList">
+                    <div class="history-item">
+                        <span>Meeting - 1h 30m</span>
+                        <small>Yesterday</small>
+                    </div>
+                    <div class="history-item">
+                        <span>Class - 2h</span>
+                        <small>2 days ago</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
